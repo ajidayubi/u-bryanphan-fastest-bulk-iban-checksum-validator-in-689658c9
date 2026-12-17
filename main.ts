@@ -30,6 +30,10 @@ for (let l = 0; l < 26; l++) {
 }
 
 function solve(buf) {
+  // Answers are at most 11 bytes for a line of at least a newline, and a
+  // typical candidate line is far longer than its answer, so twice the
+  // input size is a generous first allocation; the grow branch at each
+  // line end covers pathological inputs of nothing but empty lines.
   let out = Buffer.allocUnsafe(buf.length * 2 + 64);
   let o = 0;
   let p = 0; // non-space characters seen on this line
